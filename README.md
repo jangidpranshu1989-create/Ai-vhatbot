@@ -1,20 +1,41 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# VibeAI
 
-# Run and deploy your AI Studio app
+An AI chat assistant that combines web search, deep reasoning and fast replies in one app. VibeAI talks in a friendly Hinglish "bhai" tone and is built to help with coding errors, startup ideas and everyday questions.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/316aef34-76ea-4149-93b2-67c6b6dfcbab
+- **Model modes:** Flash (fast), Pro (reasoning), Thinking, Lite, Search (Google Search grounding) and Maps (Google Maps grounding with your location)
+- **Image input:** attach a photo and ask about it
+- **Voice mode:** real-time voice conversation through the Gemini Live API
+- **Chat history** saved per user in Firebase Firestore, with Google sign-in
+- Markdown replies, smooth animations and an error boundary
 
-## Run Locally
+## Tech stack
 
-**Prerequisites:**  Node.js
+React 19, TypeScript, Vite, Tailwind CSS 4, Motion, `@google/genai`, Firebase (Auth and Firestore) and react-markdown.
 
+## Getting started
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Requirements: Node.js 20 or later.
+
+```bash
+git clone https://github.com/jangidpranshu1989-create/Ai-vhatbot.git
+cd Ai-vhatbot
+npm install
+cp .env.example .env.local
+```
+
+Set these values in `.env.local`:
+
+```env
+GEMINI_API_KEY="your-gemini-key"
+APP_URL="http://localhost:3000"
+```
+
+```bash
+npm run dev           # http://localhost:3000
+npm run build         # production build in dist/
+npm run lint          # TypeScript type check
+```
+
+Firebase config is in `firebase-applet-config.json`, and the security rules are in `firestore.rules`. Replace them with your own Firebase project before you deploy.
